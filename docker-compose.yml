@@ -1,0 +1,47 @@
+# docker-compose geral: sobe a aplicação completa (db + backend + frontend).
+# Cada serviço tem seu próprio Dockerfile e .env nas pastas backend/ e frontend/.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fiesc_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: fiesc
+      POSTGRES_USER: fiesc
+      POSTGRES_PASSWORD: fiesc
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fiesc -d fiesc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: fiesc_backend
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_HOST: db
+    ports:
+      - "8000:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: fiesc_frontend
+    env_file:
+      - ./frontend/.env
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:

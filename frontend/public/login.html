@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar - Agenda FIESC</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <h1>Agenda FIESC</h1>
+    <div class="card">
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">E-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="username" />
+          <div class="field-error" id="error-email"></div>
+        </div>
+        <div class="form-group">
+          <label for="senha">Senha <span class="req">*</span></label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" />
+          <div class="field-error" id="error-senha"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn" style="width:100%">Entrar</button>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:16px">
+        Teste: <strong>admin@empresa.com</strong> / <strong>senha123</strong>
+      </p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/api/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/validators/validacao.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

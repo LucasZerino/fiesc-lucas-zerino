@@ -1,0 +1,17 @@
+{
+    "name": "fiesc/agenda",
+    "description": "Estudo de caso FIESC - Gerenciamento de agendamentos (PHP puro + PostgreSQL)",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

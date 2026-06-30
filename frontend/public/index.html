@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuários - Agenda FIESC</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="page-head">
+      <h1>Usuários</h1>
+      <a href="user-form.html" id="btn-novo" class="btn hidden">+ Novo usuário</a>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Perfil</th>
+            <th style="width:160px">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="users-body">
+          <tr><td colspan="4" class="empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+      <nav class="pagination hidden" id="pagination" aria-label="Paginação de usuários"></nav>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/api/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/pages/users.js"></script>
+</body>
+</html>

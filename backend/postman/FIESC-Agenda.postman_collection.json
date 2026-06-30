@@ -1,0 +1,347 @@
+{
+  "info": {
+    "name": "FIESC - Agenda (Estudo de Caso)",
+    "description": "Coleção com TODAS as rotas da API de agendamentos (PHP puro).\n\nFluxo sugerido:\n1. Rode **Auth > Login** (admin@empresa.com / senha123). O token JWT é salvo automaticamente na variável {{token}} e usado nas demais rotas.\n2. As variáveis {{baseUrl}}, {{atendenteId}} e {{userId}} estão em \"Variables\".",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "atendenteId", "value": "2", "type": "string" },
+    { "key": "userId", "value": "2", "type": "string" },
+    { "key": "horarioId", "value": "", "type": "string" },
+    { "key": "appointmentId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Salva o token JWT para as demais requisições",
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    if (body.token) {",
+                  "        pm.collectionVariables.set('token', body.token);",
+                  "        if (body.user && body.user.id) {",
+                  "            pm.collectionVariables.set('userId', String(body.user.id));",
+                  "        }",
+                  "        console.log('Token salvo.');",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@empresa.com\",\n  \"senha\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "Autentica e retorna o token JWT + dados do usuário."
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me"]
+            },
+            "description": "Retorna o usuário autenticado (valida o token)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Listar usuários",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "RQF 1.1 - lista (mesma para todos os perfis)."
+          }
+        },
+        {
+          "name": "Detalhe do usuário",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Criar usuário (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Novo Usuário\",\n  \"email\": \"novo@empresa.com\",\n  \"perfil\": \"atendente\",\n  \"senha\": \"senha123\",\n  \"confirma_senha\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "RQF 1.2 - apenas administrador. 201 / 400 / 403."
+          }
+        },
+        {
+          "name": "Editar usuário",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Nome Atualizado\",\n  \"perfil\": \"atendente\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}"]
+            },
+            "description": "RQF 1.3 - admin edita qualquer; atendente só o próprio. E-mail e senha não editáveis. Atendente não muda o próprio perfil (Decisão #3); rebaixar o ÚLTIMO administrador retorna 400."
+          }
+        },
+        {
+          "name": "Excluir usuário (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}"]
+            },
+            "description": "RQF 1.1 - apenas administrador."
+          }
+        },
+        {
+          "name": "Listar atendentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/atendentes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "atendentes"]
+            },
+            "description": "Apoio aos selects do frontend."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agenda",
+      "item": [
+        {
+          "name": "Disponibilidade do atendente (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/availability?atendente={{atendenteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "availability"],
+              "query": [{ "key": "atendente", "value": "{{atendenteId}}" }]
+            },
+            "description": "Lista as janelas de um atendente."
+          }
+        },
+        {
+          "name": "Cadastrar disponibilidade (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"atendente_id\": {{atendenteId}},\n  \"dia_semana\": 1,\n  \"hora_inicial\": \"08:00\",\n  \"hora_final\": \"12:00\",\n  \"ativo\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/availability",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "availability"]
+            },
+            "description": "RQF 2.2 - apenas administrador. Valida hora_final > hora_inicial."
+          }
+        },
+        {
+          "name": "Horários disponíveis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/schedule/available?atendente={{atendenteId}}&data=2026-07-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "schedule", "available"],
+              "query": [
+                { "key": "atendente", "value": "{{atendenteId}}" },
+                { "key": "data", "value": "2026-07-01" }
+              ]
+            },
+            "description": "RQF 2.3 - lista apenas os horários livres (ocupados não aparecem)."
+          }
+        },
+        {
+          "name": "Agendar (ocupa horário)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const b = pm.response.json();",
+                  "    if (b.id) { pm.collectionVariables.set('appointmentId', String(b.id)); }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"atendente_id\": {{atendenteId}},\n  \"cliente_nome\": \"Cliente Exemplo\",\n  \"data\": \"2026-07-01\",\n  \"hora_inicial\": \"08:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments"]
+            },
+            "description": "RQF 2.3 - cria a reserva e ocupa o horário. Informe apenas hora_inicial (um slot livre da consulta); o fim é derivado do catálogo de horários. Valida atendente, slot válido e colisão (400). O id criado é salvo em {{appointmentId}}."
+          }
+        },
+        {
+          "name": "Cancelar agendamento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "appointments", "{{appointmentId}}"]
+            },
+            "description": "RQF 2.3 - cancela a reserva e LIBERA o horário. 404 se não existir; 401 sem token."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogo de horários (admin)",
+      "description": "Gestão do catálogo global de slots (Decisão #2). Listagem para autenticados; criar/editar/remover apenas admin.",
+      "item": [
+        {
+          "name": "Listar horários",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "horarios"]
+            },
+            "description": "Lista todos os slots do catálogo (inclusive inativos)."
+          }
+        },
+        {
+          "name": "Criar horário (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const b = pm.response.json();",
+                  "    if (b.id) { pm.collectionVariables.set('horarioId', String(b.id)); }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hora_inicial\": \"18:00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "horarios"]
+            },
+            "description": "Cria um slot de 1h informando APENAS a hora_inicial; o fim é derivado (+1h). 400 se sobrepor outro do catálogo. O id criado é salvo em {{horarioId}}."
+          }
+        },
+        {
+          "name": "Atualizar horário (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hora_inicial\": \"19:00\",\n  \"ativo\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/{{horarioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "horarios", "{{horarioId}}"]
+            },
+            "description": "Edita um slot: informe a nova hora_inicial (fim derivado +1h) e/ou ativo. 404 se não existir, 400 se sobrepor."
+          }
+        },
+        {
+          "name": "Remover horário (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/horarios/{{horarioId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "horarios", "{{horarioId}}"]
+            },
+            "description": "Remove um slot do catálogo."
+          }
+        }
+      ]
+    }
+  ]
+}

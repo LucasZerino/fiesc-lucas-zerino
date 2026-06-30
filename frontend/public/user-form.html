@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuário - Agenda FIESC</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="page-head">
+      <h1 id="form-title">Novo usuário</h1>
+      <a href="index.html" class="btn btn-secondary">Voltar</a>
+    </div>
+    <div class="card">
+      <form id="user-form" novalidate>
+        <div class="form-group">
+          <label for="nome">Nome <span class="req">*</span></label>
+          <input type="text" id="nome" name="nome" />
+          <div class="field-error" id="error-nome"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="perfil">Tipo de Usuário <span class="req">*</span></label>
+          <select id="perfil" name="perfil">
+            <option value="atendente">Atendente</option>
+            <option value="administrador">Administrador</option>
+          </select>
+          <div class="field-error" id="error-perfil"></div>
+        </div>
+
+        <!-- Campos exclusivos da inserção (RQF 1.3: e-mail e senha não são editáveis) -->
+        <div id="create-only">
+          <div class="form-group">
+            <label for="email">E-mail <span class="req">*</span></label>
+            <input type="email" id="email" name="email" />
+            <div class="field-error" id="error-email"></div>
+          </div>
+          <div class="form-group">
+            <label for="senha">Senha <span class="req">*</span></label>
+            <input type="password" id="senha" name="senha" />
+            <div class="field-error" id="error-senha"></div>
+          </div>
+          <div class="form-group">
+            <label for="confirma_senha">Confirme a Senha <span class="req">*</span></label>
+            <input type="password" id="confirma_senha" name="confirma_senha" />
+            <div class="field-error" id="error-confirma_senha"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Salvar</button>
+          <a href="index.html" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/api/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/validators/validacao.js"></script>
+  <script src="js/pages/user-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horários Disponíveis - Agenda FIESC</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <!-- Date picker (flatpickr): componente leve, com fallback para o input nativo -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="page-head">
+      <h1>Horários Disponíveis</h1>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <form id="schedule-form" novalidate>
+        <div class="form-group">
+          <label for="atendente">Atendente <span class="req">*</span></label>
+          <select id="atendente" name="atendente"></select>
+          <div class="field-error" id="error-atendente"></div>
+        </div>
+        <div class="form-group">
+          <label for="data">Data <span class="req">*</span></label>
+          <input type="date" id="data" name="data" />
+          <div class="field-error" id="error-data"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Consultar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Horários livres</h3>
+      <div id="result" class="muted">Selecione um atendente e uma data.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/pt.js"></script>
+  <script src="config.js"></script>
+  <script src="js/api/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/pages/schedule.js"></script>
+</body>
+</html>
